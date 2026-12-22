@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#761b15">
+  <meta name="description" content="Explore the 100% pure vegetarian menu at Angithi Tadka by Madan in Tilak Nagar, New Delhi. Call 9312322889 for takeaway and enquiries.">
+  <title>Angithi Tadka by Madan | Tilak Nagar, New Delhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #741d17;
+      --wine-dark: #4e120f;
+      --red: #a52a1c;
+      --gold: #f3bd50;
+      --cream: #fff8eb;
+      --ink: #271d19;
+      --muted: #746760;
+      --paper: #fffdf9;
+      --line: #eadfd1;
+      --green: #237b4b;
+      --shadow: 0 16px 46px rgba(62, 25, 16, .11);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fbf7f0;
+      font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    .topbar {
+      min-height: 39px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 18px;
+      background: var(--wine-dark);
+      color: #ffe9bb;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-align: center;
+    }
+    .topbar span + span::before { content: "•"; padding: 0 12px; color: var(--gold); }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 14px max(5vw, 22px);
+      background: rgba(255, 253, 249, .96);
+      border-bottom: 1px solid rgba(116, 29, 23, .1);
+      backdrop-filter: blur(12px);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--gold);
+      background: var(--wine);
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      box-shadow: inset 0 0 0 2px rgba(243, 189, 80, .55);
+    }
+    .brand-name { color: var(--wine); font-family: Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.1; }
+    .brand-name small { display: block; margin-top: 4px; color: var(--muted); font-family: inherit; font-size: .62rem; font-weight: 600; line-height: 1.2; letter-spacing: .16em; text-transform: uppercase; }
+    .nav { display: flex; align-items: center; gap: 27px; }
+    .nav a { color: #52443e; font-size: .91rem; font-weight: 650; text-decoration: none; }
+    .nav a:hover { color: var(--red); }
+    .nav .button { flex: 0 0 auto; color: var(--wine-dark); background: var(--gold); font-size: .88rem; letter-spacing: .01em; white-space: nowrap; }
+    .nav .button:hover { background: #ffd16b; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 19px;
+      color: white;
+      background: var(--wine);
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .22s ease, background .22s ease, box-shadow .22s ease;
+    }
+    .button:hover { background: var(--red); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(28, 8, 5, .16); }
+    .button.gold { color: var(--wine-dark); background: var(--gold); }
+    .button.gold:hover { background: #ffd16b; }
+    .welcome-dialog {
+      position: fixed;
+      width: min(440px, calc(100vw - 32px));
+      max-width: none;
+      padding: 0;
+      border: 1px solid #eadbca;
+      border-radius: 20px;
+      color: var(--ink);
+      background: var(--paper);
+      box-shadow: 0 24px 80px rgba(24, 8, 5, .34);
+      text-align: center;
+    }
+    .welcome-dialog::backdrop { background: rgba(25, 10, 8, .72); backdrop-filter: blur(4px); }
+    .welcome-dialog-content { position: relative; padding: 34px 28px 28px; }
+    .welcome-dialog .brand-mark { width: 52px; height: 52px; margin: 0 auto 15px; }
+    .welcome-dialog .eyebrow { color: var(--red); }
+    .welcome-dialog h2 { margin: 9px 0 10px; color: var(--wine-dark); font: 700 clamp(1.7rem, 7vw, 2.2rem)/1.12 "Playfair Display", Georgia, serif; }
+    .welcome-dialog p { margin: 0 0 22px; color: var(--muted); font-size: .95rem; }
+    .welcome-dialog-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .welcome-dialog-close { position: absolute; top: 10px; right: 12px; width: 38px; height: 38px; border: 0; border-radius: 50%; color: var(--muted); background: transparent; cursor: pointer; font-size: 1.5rem; }
+    .welcome-dialog-close:hover { color: var(--wine); background: #f5ece1; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 550px;
+      display: grid;
+      grid-template-columns: 1fr minmax(270px, .75fr);
+      align-items: center;
+      gap: 34px;
+      padding: 70px max(8vw, 24px);
+      color: white;
+      background:
+        radial-gradient(ellipse at 87% 45%, rgba(181, 76, 35, .43), transparent 34%),
+        linear-gradient(116deg, #45110e 0%, #761d17 55%, #9a321d 100%);
+    }
+    .hero::after {
+      position: absolute;
+      right: -100px;
+      bottom: -240px;
+      width: 560px;
+      height: 560px;
+      border: 1px solid rgba(255, 221, 160, .17);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 42px rgba(255, 221, 160, .035), 0 0 0 86px rgba(255, 221, 160, .03);
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 1; max-width: 670px; }
+    .hero h1 { margin: 16px 0 22px; color: var(--cream); font-family: "Playfair Display", Georgia, "Times New Roman", serif; font-size: clamp(3.1rem, 5vw, 4.4rem); font-weight: 600; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; animation: text-reveal .85s both; }
+    .hero h1 span { color: var(--gold); }
+    .eyebrow { color: var(--gold); font-size: .76rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 16px 0 18px; font: 700 clamp(2.8rem, 6vw, 5rem)/.99 Georgia, "Times New Roman", serif; letter-spacing: -.04em; }
+    h1 span { color: var(--gold); }
+    .hero-copy > p { max-width: 540px; color: #f4dfce; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 25px; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 12px 25px; color: #f7e9dc; font-size: .88rem; }
+    .hero-facts strong { color: white; }
+    .hero-art {
+      position: relative;
+      z-index: 1;
+      justify-self: center;
+      width: min(100%, 340px);
+      padding: 10px;
+      border: 1px solid rgba(255, 236, 195, .44);
+      border-radius: 180px 180px 22px 22px;
+      background: rgba(255, 255, 255, .09);
+      box-shadow: 0 25px 65px rgba(22, 5, 3, .35);
+      transform: rotate(2deg);
+    }
+    .hero-art img { display: block; width: 100%; max-height: 420px; border-radius: 170px 170px 16px 16px; object-fit: cover; }
+    .hero-art { animation: hero-art-in .9s .12s both; }
+    .hero-spark, .hero-leaf, .hero-spice { position: absolute; z-index: 2; pointer-events: none; }
+    .hero-spark { top: 16%; right: 12%; color: var(--gold); font-size: 1.35rem; animation: float-gently 4s ease-in-out infinite; }
+    .hero-leaf { bottom: 17%; left: -20px; width: 24px; height: 13px; border: 1px solid rgba(229, 198, 126, .8); border-radius: 100% 0 100% 0; background: rgba(99, 142, 83, .8); transform: rotate(-35deg); animation: float-gently 5s ease-in-out infinite reverse; }
+    .hero-spice { top: 40%; left: -17px; width: 10px; height: 10px; border-radius: 50%; background: #e6a14c; box-shadow: 0 0 0 5px rgba(230, 161, 76, .13); animation: float-gently 4.5s ease-in-out infinite; }
+    .hero-photo-note { position: absolute; right: 20px; bottom: 18px; z-index: 3; padding: 5px 9px; border: 1px solid rgba(255, 236, 195, .35); border-radius: 999px; color: #fff8eb; background: rgba(78, 18, 15, .78); font-size: .64rem; letter-spacing: .03em; }
+    @keyframes text-reveal { from { opacity: 0; transform: translateY(18px); filter: blur(5px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    @keyframes hero-art-in { from { opacity: 0; transform: translateY(16px) rotate(5deg) scale(.97); } to { opacity: 1; transform: translateY(0) rotate(2deg) scale(1); } }
+    @keyframes float-gently { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+    .section { padding: 82px max(6vw, 22px); }
+    .section-heading { max-width: 720px; margin: 0 auto 34px; text-align: center; }
+    .section-heading h2 { margin: 8px 0 10px; color: var(--wine-dark); font: 700 clamp(2rem, 4vw, 3.2rem)/1.1 Georgia, "Times New Roman", serif; }
+    .section-heading p { margin-bottom: 0; color: var(--muted); }
+    .intro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1080px; margin: -35px auto 0; position: relative; z-index: 3; }
+    .intro-card { padding: 21px 22px; border: 1px solid #f0e2d0; border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
+    .intro-card .icon { display: block; margin-bottom: 7px; color: var(--red); font-size: 1.35rem; }
+    .intro-card strong { display: block; color: var(--wine); font-size: .95rem; }
+    .intro-card p { margin: 5px 0 0; color: var(--muted); font-size: .85rem; }
+    .why-section { padding-top: 68px; background: #fffaf2; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 1080px; margin: 0 auto; }
+    .why-card { padding: 23px 18px; border: 1px solid #eee2d5; border-radius: 16px; background: var(--paper); box-shadow: 0 8px 25px rgba(47, 28, 17, .045); text-align: center; transition: transform .22s ease, box-shadow .22s ease; }
+    .why-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .why-icon { display: grid; width: 52px; height: 52px; margin: 0 auto 13px; place-items: center; border: 1px solid #f0dfc0; border-radius: 50%; color: var(--wine); background: #fff6e6; }
+    .why-icon svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+    .why-card h3 { margin: 0 0 6px; color: var(--wine); font: 700 1.05rem Georgia, serif; }
+    .why-card p { margin: 0; color: var(--muted); font-size: .84rem; }
+    #menu, #menu-search { scroll-margin-top: 90px; }
+    .menu-toolbar { max-width: 1100px; margin: 0 auto 22px; }
+    .featured-menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto 34px; }
+    .featured-heading { margin: 0 auto 20px; color: var(--wine); font: 700 1.55rem Georgia, serif; text-align: center; }
+    .featured-card { overflow: hidden; border: 1px solid #eee3d7; border-radius: 16px; background: var(--paper); box-shadow: 0 8px 24px rgba(47, 28, 17, .06); transition: transform .24s ease, box-shadow .24s ease; }
+    .featured-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .featured-card-image { overflow: hidden; height: 172px; background: #f0e2d0; }
+    .featured-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+    .featured-card:hover .featured-card-image img { transform: scale(1.055); }
+    .featured-card-body { padding: 15px 16px 17px; }
+    .featured-card-kicker { display: block; margin-bottom: 6px; color: #a56d31; font-size: .67rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .featured-card h3 { margin: 0 0 7px; color: var(--wine); font: 700 1.08rem/1.2 Georgia, serif; }
+    .featured-card p { min-height: 42px; margin: 0 0 12px; color: var(--muted); font-size: .8rem; }
+    .featured-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .featured-card-price { color: var(--wine); font-weight: 800; }
+    .featured-card-link { color: var(--wine); font-size: .78rem; font-weight: 800; text-underline-offset: 3px; }
+    .featured-note { margin: -20px auto 28px; color: var(--muted); font-size: .76rem; text-align: center; }
+    .search-wrap { position: relative; max-width: 520px; margin: 0 auto 20px; }
+    .search-wrap::before { position: absolute; top: 50%; left: 17px; color: #94877e; content: "⌕"; font-size: 1.6rem; transform: translateY(-56%); }
+    .search-wrap input { width: 100%; padding: 14px 18px 14px 48px; border: 1px solid var(--line); border-radius: 999px; outline: none; background: var(--paper); box-shadow: 0 5px 20px rgba(40, 25, 16, .04); }
+    .search-wrap input:focus { border-color: #b86c40; box-shadow: 0 0 0 3px rgba(184, 108, 64, .13); }
+    .filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+    .filter {
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #64554c;
+      background: var(--paper);
+      cursor: pointer;
+      font-size: .84rem;
+      font-weight: 700;
+    }
+    .filter:hover, .filter.active { border-color: var(--wine); color: white; background: var(--wine); }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; max-width: 1100px; margin: 0 auto; align-items: start; }
+    .menu-card { overflow: hidden; border: 1px solid #eee3d7; border-radius: 16px; background: var(--paper); box-shadow: 0 7px 24px rgba(47, 28, 17, .045); }
+    .menu-card[hidden] { display: none; }
+    .menu-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 19px 13px; border-bottom: 1px solid #f1e9df; }
+    .menu-card h3 { margin: 0; color: var(--wine); font: 700 1.2rem/1.2 Georgia, "Times New Roman", serif; }
+    .menu-card .count { flex: 0 0 auto; color: #9a877b; font-size: .72rem; }
+    .menu-list { margin: 0; padding: 4px 19px 13px; list-style: none; }
+    .menu-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed #eee3d7; font-size: .9rem; }
+    .menu-list li:last-child { border-bottom: 0; }
+    .dish-name { display: flex; align-items: flex-start; gap: 8px; }
+    .dish-name::before { flex: 0 0 auto; width: 8px; height: 8px; margin-top: 7px; border: 1px solid var(--green); border-radius: 2px; content: ""; }
+    .dish-name.nonveg::before { border-color: #c13c2a; background: #c13c2a; }
+    .dish-price { flex: 0 0 auto; color: var(--wine); font-weight: 800; white-space: nowrap; }
+    .dish-controls { display: flex; flex: 0 0 auto; align-items: center; justify-content: flex-end; gap: 8px; }
+    .cart-choice { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: .73rem; white-space: nowrap; cursor: pointer; }
+    .cart-choice input { width: 16px; height: 16px; margin: 0; accent-color: var(--wine); }
+    .cart-choice input:disabled { cursor: not-allowed; }
+    .cart-variant { max-width: 122px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 7px; color: var(--ink); background: white; font-size: .73rem; }
+    .menu-note { padding: 0 19px 16px; color: var(--muted); font-size: .76rem; }
+    .no-results { display: none; max-width: 1100px; margin: 20px auto; color: var(--muted); text-align: center; }
+    .no-results.show { display: block; }
+    .menu-tip { max-width: 1100px; margin: 20px auto 0; color: var(--muted); font-size: .8rem; text-align: center; }
+    .cart-panel { max-width: 760px; margin: 34px auto 0; padding: 22px; border: 1px solid #eadbca; border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
+    .cart-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .cart-panel h3 { margin: 0 0 5px; color: var(--wine); font: 700 1.45rem Georgia, serif; }
+    .cart-clear { padding: 7px 12px; border: 1px solid #ead2ca; border-radius: 999px; color: #9f3328; background: #fff7f4; cursor: pointer; font-size: .8rem; font-weight: 750; }
+    .cart-clear:hover:not(:disabled) { background: #fbe4df; }
+    .cart-clear:disabled { opacity: .55; cursor: not-allowed; }
+    .cart-help, .cart-empty { margin: 0 0 15px; color: var(--muted); font-size: .84rem; }
+    .cart-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .cart-list li, .cart-total-row { display: flex; justify-content: space-between; gap: 12px; }
+    .cart-list li { padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: .88rem; }
+    .cart-list strong, .cart-total-row strong { color: var(--wine); white-space: nowrap; }
+    .cart-totals { display: grid; gap: 7px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); font-size: .86rem; }
+    .cart-total-row.grand-total { margin-top: 3px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 1rem; font-weight: 800; }
+    .cart-empty[hidden], .cart-list[hidden], .cart-totals[hidden], .cart-variant[hidden] { display: none; }
+    .cart-share { margin-top: 18px; padding: 18px; border: 1px solid #eadbca; border-radius: 12px; background: #fffaf2; }
+    .cart-share h4 { margin: 0 0 5px; color: var(--wine); font: 700 1.15rem Georgia, serif; }
+    .cart-share > p { margin: 0 0 14px; color: var(--muted); font-size: .84rem; }
+    .cart-share-content { display: flex; align-items: center; gap: 18px; }
+    .cart-qr-code { display: grid; flex: 0 0 auto; width: 240px; height: 240px; place-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .cart-qr-code img, .cart-qr-code canvas { display: block; max-width: 100%; height: auto; }
+    .cart-share-actions { display: grid; justify-items: start; gap: 9px; }
+    .cart-share-status { margin: 0; color: var(--muted); font-size: .82rem; }
+    .cart-share-status[data-state="error"] { color: #9f3328; }
+    #reviews, #order { scroll-margin-top: 90px; }
+    .reviews-section { background: #fffaf2; }
+    .review-summary { display: flex; align-items: center; justify-content: center; gap: 14px; margin: -8px auto 25px; color: var(--wine); }
+    .review-summary strong { font: 700 2rem Georgia, serif; }
+    .review-stars { color: #d98a19; letter-spacing: .12em; }
+    .review-summary .half-star { color: transparent; background: linear-gradient(90deg, #d98a19 50%, #d7cabe 50%); background-clip: text; -webkit-background-clip: text; }
+    .review-summary span:last-child { color: var(--muted); font-size: .86rem; }
+    .review-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 1000px; margin: 0 auto 24px; }
+    .review-card { padding: 22px; border: 1px solid #eee2d5; border-radius: 15px; background: var(--paper); box-shadow: 0 8px 25px rgba(47, 28, 17, .05); transition: transform .22s ease, box-shadow .22s ease; }
+    .review-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .review-source { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: .76rem; }
+    .review-card blockquote { margin: 15px 0; color: #453630; font: 1.02rem/1.6 Georgia, serif; }
+    .review-attribution { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: var(--muted); font-size: .8rem; }
+    .review-attribution strong { color: var(--wine); font-size: .9rem; }
+    .review-attribution a { margin-left: auto; color: var(--wine); font-weight: 700; text-underline-offset: 3px; }
+    .review-score { display: inline-block; margin-bottom: 12px; padding: 5px 9px; border-radius: 999px; color: #72510c; background: #fff3d4; font-size: .74rem; font-weight: 750; }
+    .review-invite { max-width: 660px; margin: 0 auto; padding: 30px; border: 1px solid #eee2d5; border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); text-align: center; }
+    .review-invite h3 { margin: 0 0 9px; color: var(--wine); font: 700 1.45rem Georgia, serif; }
+    .review-invite p { margin: 0 auto 18px; color: var(--muted); font-size: .91rem; }
+    .order-section { background: #f1e8dc; }
+    .order-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(230px, .8fr); gap: 20px; max-width: 1040px; margin: 0 auto; align-items: start; }
+    .order-form, .order-aside { padding: 25px; border: 1px solid #eadbca; border-radius: 16px; background: var(--paper); box-shadow: var(--shadow); }
+    .order-form { display: grid; gap: 17px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-field { display: grid; gap: 6px; min-width: 0; }
+    .form-field label, .order-field label { color: var(--wine-dark); font-size: .84rem; font-weight: 750; }
+    .form-field input, .form-field textarea, .order-field select, .order-field input {
+      width: 100%;
+      min-width: 0;
+      padding: 11px 12px;
+      border: 1px solid #dfd1c3;
+      border-radius: 9px;
+      outline: none;
+      color: var(--ink);
+      background: white;
+    }
+    .form-field input:focus, .form-field textarea:focus, .order-field select:focus, .order-field input:focus { border-color: #b86c40; box-shadow: 0 0 0 3px rgba(184, 108, 64, .13); }
+    .form-field textarea { min-height: 82px; resize: vertical; }
+    .order-items { display: grid; gap: 10px; }
+    .order-row { display: grid; grid-template-columns: minmax(0, 1fr) 86px 40px; gap: 9px; align-items: end; }
+    .order-field { display: grid; gap: 5px; min-width: 0; }
+    .remove-order-item { width: 40px; height: 42px; border: 1px solid #ead2ca; border-radius: 9px; color: #9f3328; background: #fff7f4; cursor: pointer; font-size: 1.15rem; }
+    .remove-order-item:hover { background: #fbe4df; }
+    .order-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .order-controls .button { padding: 10px 15px; cursor: pointer; }
+    .order-controls .button:disabled { opacity: .55; cursor: not-allowed; }
+    .privacy-note { margin: 0; color: var(--muted); font-size: .78rem; }
+    .consent-row { display: flex; align-items: flex-start; gap: 9px; color: #51443d; font-size: .81rem; }
+    .consent-row input { flex: 0 0 auto; width: 17px; height: 17px; margin-top: 2px; accent-color: var(--wine); }
+    .order-submit { justify-self: start; cursor: pointer; }
+    .order-status { margin: 0; padding: 12px 14px; border-radius: 9px; color: #275b3f; background: #e9f5eb; font-size: .85rem; }
+    .order-status[hidden], .order-link[hidden] { display: none; }
+    .order-aside { position: sticky; top: 100px; }
+    .order-aside h3 { margin-bottom: 10px; color: var(--wine); font: 700 1.35rem Georgia, serif; }
+    .order-aside p, .order-aside li { color: var(--muted); font-size: .86rem; }
+    .order-aside ul { display: grid; gap: 9px; margin: 14px 0 20px; padding-left: 19px; }
+    .order-aside .button { width: 100%; }
+    .gallery-section { background: #f1e8dc; }
+    .gallery { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; max-width: 1120px; margin: 0 auto; }
+    .gallery figure { overflow: hidden; margin: 0; border: 1px solid rgba(116, 29, 23, .12); border-radius: 13px; background: var(--paper); box-shadow: 0 8px 22px rgba(57, 34, 20, .09); }
+    .gallery button { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
+    .gallery img { display: block; width: 100%; height: 240px; object-fit: contain; object-position: center; background: var(--wine); transition: transform .4s ease; }
+    .gallery button:hover img { transform: scale(1.045); }
+    .gallery figcaption { padding: 10px 12px; color: #59473e; font-size: .76rem; font-weight: 700; }
+    .contact-section { color: white; background: var(--wine-dark); }
+    .contact-section .section-heading h2 { color: white; }
+    .contact-section .section-heading p { color: #e8cdbb; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 900px; margin: 0 auto; }
+    .contact-card { padding: 24px; border: 1px solid rgba(255, 235, 213, .19); border-radius: 15px; background: rgba(255, 255, 255, .06); }
+    .contact-card h3 { margin-bottom: 8px; color: var(--gold); font: 700 1.2rem Georgia, serif; }
+    .contact-card p { margin-bottom: 0; color: #f4e3d6; }
+    .contact-card a { color: white; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 24px; }
+    footer { display: flex; justify-content: space-between; gap: 12px; padding: 20px max(6vw, 22px); color: #d3b8a7; background: #310d0b; font-size: .78rem; }
+    .lightbox { position: fixed; z-index: 50; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(19, 9, 7, .9); }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: min(100%, 900px); max-height: 88vh; border: 2px solid rgba(255, 255, 255, .7); border-radius: 7px; object-fit: contain; }
+    .lightbox-close { position: absolute; top: 17px; right: 23px; width: 45px; height: 45px; border: 1px solid white; border-radius: 50%; color: white; background: transparent; cursor: pointer; font-size: 1.6rem; }
+    .whatsapp-float { position: fixed; z-index: 30; right: 22px; bottom: 22px; display: grid; width: 58px; height: 58px; place-items: center; border: 2px solid rgba(255, 255, 255, .9); border-radius: 50%; color: white; background: #188b55; box-shadow: 0 8px 24px rgba(14, 63, 39, .28); text-decoration: none; transition: transform .2s ease, background .2s ease, box-shadow .2s ease; }
+    .whatsapp-float:hover { transform: translateY(-3px) scale(1.04); background: #117644; box-shadow: 0 12px 28px rgba(14, 63, 39, .35); }
+    .whatsapp-float svg { width: 27px; height: 27px; fill: currentColor; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.reveal-visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr minmax(190px, .56fr); gap: 16px; padding-top: 55px; padding-bottom: 65px; }
+      .hero-art { width: min(100%, 260px); }
+      .intro-grid { margin-right: 20px; margin-left: 20px; }
+      .why-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .featured-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery { grid-template-columns: repeat(3, 1fr); }
+      .gallery img { height: 220px; }
+      .review-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      .topbar { font-size: .66rem; }
+      .topbar span + span::before { padding: 0 6px; }
+      .site-header { padding: 10px 17px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand-name { font-size: .95rem; }
+      .brand-name small { font-size: .53rem; }
+      .nav { gap: 12px; }
+      .nav a:not(.button) { display: none; }
+      .nav .button { padding: 10px 13px; font-size: .8rem; }
+      .hero { grid-template-columns: 1fr; padding: 58px 25px 50px; }
+      .hero-art { width: min(72%, 250px); margin: 12px auto 0; }
+      .hero .eyebrow { font-size: .68rem; letter-spacing: .13em; }
+      .hero h1 { font-size: clamp(2.4rem, 10vw, 3.35rem); line-height: 1.02; }
+      .hero-copy > p { font-size: .98rem; }
+      .intro-grid { grid-template-columns: 1fr; gap: 10px; margin-top: -20px; }
+      .intro-card { display: grid; grid-template-columns: 35px 1fr; padding: 14px 17px; }
+      .intro-card .icon { grid-row: span 2; margin: 0; }
+      .intro-card p { margin-top: 2px; }
+      .why-grid { gap: 10px; }
+      .why-card { padding: 18px 12px; }
+      .why-card h3 { font-size: .96rem; }
+      .featured-menu { gap: 11px; }
+      .featured-card-image { height: 140px; }
+      .featured-card-body { padding: 13px 12px 14px; }
+      .featured-card h3 { font-size: .98rem; }
+      .featured-card p { min-height: 58px; font-size: .76rem; }
+      .featured-card-footer { align-items: flex-start; flex-direction: column; }
+      .section { padding: 62px 18px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .cart-panel { padding: 18px; }
+      .cart-share-content { flex-direction: column; align-items: flex-start; }
+      .cart-qr-code { width: 220px; height: 220px; }
+      .menu-list li { gap: 7px; }
+      .dish-controls { gap: 5px; }
+      .cart-variant { max-width: 106px; }
+      .gallery { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .gallery img { height: 205px; }
+      .order-layout, .form-grid { grid-template-columns: 1fr; }
+      .order-form, .order-aside { padding: 19px; }
+      .order-aside { position: static; }
+      .order-row { grid-template-columns: minmax(0, 1fr) 72px 38px; gap: 7px; }
+      .remove-order-item { width: 38px; }
+      .contact-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .whatsapp-float { right: 16px; bottom: 16px; width: 54px; height: 54px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"><span>100% PURE VEGETARIAN</span><span>TILAK NAGAR, NEW DELHI</span></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Angithi Tadka by Madan home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-name">Angithi Tadka by Madan<small>100% Pure Vegetarian</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#order">Order delivery</a>
+      <a href="#gallery">Menu photos</a>
+      <a href="#contact">Find us</a>
+      <a class="button" href="tel:+919312322889">Call to order</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">Pure vegetarian flavours in the heart of Delhi</div>
+        <h1>Every Craving<br><span>Deserves a Tadka!</span></h1>
+        <p>Enjoy rice combos, biryani and pasta prepared fresh at Angithi Tadka by Madan.</p>
+        <div class="hero-actions">
+          <a class="button gold" href="#menu">Explore Our Menu <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#order">Order Online</a>
+        </div>
+        <div class="hero-facts">
+          <span>★ <strong>4.2 rating</strong></span>
+          <span>📍 <strong>Tilak Nagar, New Delhi</strong></span>
+          <span>🌿 <strong>100% pure vegetarian</strong></span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="hero-spark" aria-hidden="true">✦</span><span class="hero-leaf" aria-hidden="true"></span><span class="hero-spice" aria-hidden="true"></span>
+        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&amp;fit=crop&amp;w=960&amp;q=80" alt="Illustrative vegetarian curry photograph" loading="eager" fetchpriority="high">
+        <span class="hero-photo-note">Illustrative food photography</span>
+      </div>
+    </section>
+
+    <section class="intro-grid" aria-label="Restaurant highlights">
+      <article class="intro-card"><span class="icon" aria-hidden="true">✦</span><strong>Pure vegetarian flavours</strong><p>Fresh rice, biryani and pasta selections.</p></article>
+      <article class="intro-card"><span class="icon" aria-hidden="true">♨</span><strong>Fresh from the kitchen</strong><p>Indian classics, tandoor, Chinese, momos and more.</p></article>
+      <article class="intro-card"><span class="icon" aria-hidden="true">☎</span><strong>Order by phone</strong><p><a href="tel:+919312322889">93123 22889</a> for enquiries and takeaway.</p></article>
+    </section>
+
+    <section class="section why-section" aria-labelledby="why-title">
+      <div class="section-heading">
+        <div class="eyebrow">Good food, thoughtfully made</div>
+        <h2 id="why-title">Why choose us</h2>
+        <p>Vegetarian favourites, prepared with care for every visit.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4c-8 0-13 3.5-13 9a6 6 0 0 0 6 6c5.5 0 7-7 7-15Z"/><path d="M4 21c2-5 5-8 10-11"/></svg></span><h3>100% Pure Vegetarian</h3><p>A fully vegetarian menu for every craving.</p></article>
+        <article class="why-card"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M4.6 4.6l2.1 2.1m10.6 10.6 2.1 2.1M3 12h3m12 0h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/><circle cx="12" cy="12" r="5"/></svg></span><h3>Freshly Prepared</h3><p>Made fresh when you order.</p></article>
+        <article class="why-card"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg></span><h3>Quality Ingredients</h3><p>Good ingredients make a better meal.</p></article>
+        <article class="why-card"><span class="why-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"/></svg></span><h3>Made with Love</h3><p>Warm hospitality in every serving.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="section-heading">
+        <div class="eyebrow">Something delicious for every appetite</div>
+        <h2>Explore our menu</h2>
+        <p>Browse the dishes and prices from the supplied menu. Search by dish or filter by category.</p>
+      </div>
+      <h3 class="featured-heading">Popular vegetarian favourites</h3>
+      <div class="featured-menu" id="featured-menu" aria-label="Popular vegetarian dishes"></div>
+      <p class="featured-note">Food photographs are illustrative. Dish names and prices are from the supplied menu.</p>
+      <div class="menu-toolbar">
+        <label class="search-wrap"><span hidden>Search menu</span><input id="menu-search" type="search" aria-label="Search menu" placeholder="Search dishes (try “paneer” or “momos”)…" autocomplete="off"></label>
+        <div class="filters" id="filters" aria-label="Filter menu categories"></div>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+      <p class="no-results" id="no-results">No dishes found. Try a different search.</p>
+      <p class="menu-tip">Prices shown in Indian rupees (₹), as printed in the supplied menu. Please call to confirm current availability and prices.</p>
+      <section class="cart-panel" id="menu-cart" aria-labelledby="cart-title" aria-live="polite">
+        <div class="cart-heading">
+          <h3 id="cart-title">Your cart <span id="cart-count">(0 items)</span></h3>
+          <button class="cart-clear" id="clear-cart" type="button" disabled>Clear all</button>
+        </div>
+        <p class="cart-help">Tick a dish to add one portion. Items without a clear price cannot be included in the calculated total.</p>
+        <p class="cart-empty" id="cart-empty">Your cart is empty. Select dishes from the menu above.</p>
+        <ul class="cart-list" id="cart-list" hidden></ul>
+        <div class="cart-totals" id="cart-totals" hidden>
+          <div class="cart-total-row"><span>Subtotal</span><strong id="cart-subtotal"></strong></div>
+          <div class="cart-total-row"><span>GST (18%)</span><strong id="cart-gst"></strong></div>
+          <div class="cart-total-row"><span>Restaurant fee (2%)</span><strong id="cart-fee"></strong></div>
+          <div class="cart-total-row grand-total"><span>Total</span><strong id="cart-total"></strong></div>
+        </div>
+        <div class="cart-share" id="cart-share" hidden>
+          <h4>Ready for the waiter?</h4>
+          <p>Scan this QR with a phone camera to read the order as plain text. It contains selected dishes and prices only.</p>
+          <div class="cart-share-content">
+            <div class="cart-qr-code" id="cart-qr-code" role="img" aria-label="QR code containing the selected order"></div>
+            <div class="cart-share-actions">
+              <button class="button gold" id="download-cart-txt" type="button">Download order as .txt</button>
+              <p class="cart-share-status" id="cart-share-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="section reviews-section" id="reviews">
+      <div class="section-heading">
+        <div class="eyebrow">Guest feedback</div>
+        <h2>What diners are saying</h2>
+        <p>Guest feedback shared from Google Maps.</p>
+      </div>
+      <div class="review-summary" aria-label="Restaurant rating 4.2 out of 5">
+        <strong>4.2</strong><span class="review-stars" aria-hidden="true">★★★★<span class="half-star">★</span></span><span>out of 5 · restaurant rating</span>
+      </div>
+      <div class="review-list">
+        <article class="review-card">
+          <div class="review-source"><span>Google Maps · 2 months ago</span><span>Local Guide</span></div>
+          <blockquote>“I tried the Dhurandhar Thali and the food was yummy. The surprising thing is that I visited for the very first time during Navratri, and the food was amazing even without onion and garlic. I would suggest a single thali is enough for 2 people.”</blockquote>
+          <div class="review-attribution"><strong>Pratibha Luthra</strong><a href="https://www.google.com/maps/contrib/102991654866740008688/reviews?hl=en-IN" target="_blank" rel="noopener noreferrer">View Google Maps profile ↗</a></div>
+        </article>
+        <article class="review-card">
+          <div class="review-source"><span>Google Maps · 1 month ago</span><span>Verified guest</span></div>
+          <blockquote>“Very nice service, food and atmosphere. No rudeness; staff is very polite and helpful. Recommended for everyone to visit once.”</blockquote>
+          <div class="review-score">Food 5/5 · Service 5/5 · Atmosphere 5/5 · Very quiet · Suitable for all group sizes · No wait</div>
+          <div class="review-attribution"><strong>Ishwinder Singh</strong><a href="https://www.google.com/maps/contrib/114681182213742815326/reviews?hl=en-IN" target="_blank" rel="noopener noreferrer">View Google Maps profile ↗</a></div>
+        </article>
+        <article class="review-card">
+          <div class="review-source"><span>Google Maps · 1 week ago</span><span>Recent review</span></div>
+          <blockquote>“We had ordered food for 400 NGO children, and the team did an amazing job with food quality, packaging and delivery. They are very proactive and treat customers like family. Amazing team and highly recommended.”</blockquote>
+          <div class="review-score">Food 5/5 · Service 5/5</div>
+          <div class="review-attribution"><strong>Vishal Sabarwal</strong></div>
+        </article>
+      </div>
+      <div class="review-invite">
+        <h3>Had a meal with us?</h3>
+        <p>Share your honest feedback directly with the restaurant. Your WhatsApp message will be prepared for you to review before sending.</p>
+        <a class="button" href="https://wa.me/919312322889?text=Hello%20Angithi%20Tadka%20by%20Madan%2C%20I%27d%20like%20to%20share%20feedback%20about%20my%20recent%20visit." target="_blank" rel="noopener noreferrer">Share your feedback on WhatsApp ↗</a>
+      </div>
+    </section>
+
+    <section class="section gallery-section" id="gallery">
+      <div class="section-heading">
+        <div class="eyebrow">A look at Angithi Tadka</div>
+        <h2>Menu &amp; dining experience</h2>
+        <p>Explore the restaurant's supplied menu photos and vegetarian favourites. Tap any image to view it larger.</p>
+      </div>
+      <div class="gallery">
+        <figure><button type="button" aria-label="Enlarge vegetarian paneer curry photo"><img src="Assets/hero-food.png" alt="Vegetarian paneer curry" loading="lazy" decoding="async"></button><figcaption>Vegetarian paneer curry</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge Angithi Tadka rice combo menu"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.44 PM.jpeg" alt="Rice combo, biryani and pasta menu" loading="lazy" decoding="async"></button><figcaption>Rice combos, biryani &amp; pasta</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge menu photo 1"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.40 PM.jpeg" alt="Angithi Tadka menu photo" loading="lazy" decoding="async"></button><figcaption>Menu photo</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge menu photo 2"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.41 PM.jpeg" alt="Angithi Tadka menu photo" loading="lazy" decoding="async"></button><figcaption>Menu photo</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge menu photo 3"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.41 PM (1).jpeg" alt="Angithi Tadka menu photo" loading="lazy" decoding="async"></button><figcaption>Menu photo</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge menu photo 4"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.41 PM (2).jpeg" alt="Angithi Tadka menu photo" loading="lazy" decoding="async"></button><figcaption>Menu photo</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge menu photo 5"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.42 PM.jpeg" alt="Angithi Tadka menu photo" loading="lazy" decoding="async"></button><figcaption>Menu photo</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge menu photo 6"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.42 PM (1).jpeg" alt="Angithi Tadka menu photo" loading="lazy" decoding="async"></button><figcaption>Menu photo</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge menu photo 7"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.43 PM.jpeg" alt="Angithi Tadka menu photo" loading="lazy" decoding="async"></button><figcaption>Menu photo</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge menu photo 8"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.43 PM (1).jpeg" alt="Angithi Tadka menu photo" loading="lazy" decoding="async"></button><figcaption>Menu photo</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge menu photo 9"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.43 PM (2).jpeg" alt="Angithi Tadka menu photo" loading="lazy" decoding="async"></button><figcaption>Menu photo</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge menu photo 10"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.44 PM (1).jpeg" alt="Angithi Tadka mocktail and shakes menu" loading="lazy" decoding="async"></button><figcaption>Mocktails, shakes &amp; ice cream</figcaption></figure>
+        <figure><button type="button" aria-label="Enlarge menu photo 11"><img src="Assets/WhatsApp Image 2026-12-21 at 4.37.44 PM (2).jpeg" alt="Angithi Tadka main course menu" loading="lazy" decoding="async"></button><figcaption>Main course &amp; thali</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section order-section" id="order">
+      <div class="section-heading">
+        <div class="eyebrow">Fresh favourites, delivered to your door</div>
+        <h2>Place a delivery order</h2>
+        <p>Select dishes from the menu cart above, then share your delivery details. If the cart is empty, choose dishes below instead. Review the message in WhatsApp before sending it to the restaurant.</p>
+      </div>
+      <div class="order-layout">
+        <form class="order-form" id="delivery-order">
+          <div class="form-grid">
+            <div class="form-field"><label for="customer-name">Your name</label><input id="customer-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="70" required placeholder="Name for the order"></div>
+            <div class="form-field"><label for="customer-mobile">Mobile number</label><input id="customer-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" required placeholder="10-digit mobile number" title="Enter a 10-digit Indian mobile number"></div>
+          </div>
+          <div class="form-field"><label for="delivery-address">Delivery address</label><textarea id="delivery-address" name="address" autocomplete="street-address" minlength="10" maxlength="300" required placeholder="House/flat, street, area and PIN code"></textarea></div>
+          <div class="form-field"><label for="delivery-landmark">Landmark (optional)</label><input id="delivery-landmark" name="landmark" type="text" maxlength="100" placeholder="Nearby landmark"></div>
+          <div>
+            <div class="order-controls"><strong>Your dishes (if cart is empty)</strong><button class="button gold" id="add-order-item" type="button">+ Add a dish</button></div>
+            <div class="order-items" id="order-items"></div>
+          </div>
+          <div class="form-field"><label for="order-instructions">Order notes (optional)</label><textarea id="order-instructions" name="instructions" maxlength="300" placeholder="Spice preference, size/variant, or anything else"></textarea></div>
+          <label class="consent-row"><input id="order-consent" type="checkbox" required><span>I agree to open WhatsApp with my name, mobile number, address and order details to send to Angithi Tadka by Madan.</span></label>
+          <p class="privacy-note">This website does not save orders. The WhatsApp message is only shared when you choose to send it. Restaurant availability, delivery and final prices must be confirmed by phone/WhatsApp.</p>
+          <button class="button order-submit" type="submit">Prepare WhatsApp order</button>
+          <p class="order-status" id="order-status" role="status" hidden>Your order message is ready. Continue to WhatsApp, review the details and tap Send to place your order.</p>
+          <a class="button gold order-link" id="whatsapp-order-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Continue to WhatsApp ↗</a>
+        </form>
+        <aside class="order-aside">
+          <h3>Delivery made simple</h3>
+          <p>Send your order request straight to the restaurant's number. They can confirm delivery availability, timing and any menu options.</p>
+          <ul>
+            <li>Tick menu dishes above to see your cart total, or choose dishes here if your cart is empty.</li>
+            <li>Include the complete address and a reachable mobile number.</li>
+            <li>For half/full portions, mention your preferred size in order notes.</li>
+          </ul>
+          <a class="button" href="tel:+919312322889">Prefer to call? 93123 22889</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-heading">
+        <div class="eyebrow">We'd love to serve you</div>
+        <h2>Visit Angithi Tadka by Madan</h2>
+        <p>Come by in Fateh Nagar or give us a call for enquiries and takeaway.</p>
+      </div>
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h3>Find us</h3>
+          <p>D-1, Shop No 3, Fateh Nagar,<br>Vaidic Marg, Jail Rd,<br>opp. Sukho Khalsa School, Tilak Nagar,<br>Delhi, 110018</p>
+          <div class="contact-actions">
+            <a class="button gold" href="https://www.google.com/maps/search/?api=1&amp;query=D-1%2C%20Shop%20No%203%2C%20Fateh%20Nagar%2C%20Vaidic%20Marg%2C%20Jail%20Rd%2C%20opp.%20Sukho%20Khalsa%20School%2C%20Tilak%20Nagar%2C%20Delhi%2C%20110018" target="_blank" rel="noopener noreferrer">Open in Maps ↗</a>
+          </div>
+        </article>
+        <article class="contact-card">
+          <h3>Call us</h3>
+          <p><a href="tel:+919312322889">+91 93123 22889</a><br>Rating: ★ 4.2</p>
+          <div class="contact-actions">
+            <a class="button gold" href="tel:+919312322889">Call restaurant</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> Angithi Tadka by Madan</span><span>100% pure vegetarian · Tilak Nagar, New Delhi</span></footer>
+  <a class="whatsapp-float" href="https://wa.me/919312322889" target="_blank" rel="noopener noreferrer" aria-label="Chat with Angithi Tadka by Madan on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.48 15.01L2.2 22l5.12-1.34A9.95 9.95 0 1 0 12.04 2Zm0 18.18a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.04.8.81-2.96-.2-.31a8.17 8.17 0 1 1 6.91 3.79Zm4.49-6.13c-.25-.12-1.47-.72-1.7-.8-.23-.08-.39-.12-.55.12-.16.25-.63.8-.77.96-.14.16-.28.18-.53.06-.25-.12-1.05-.39-2-.1-.74-.67-1.24-1.5-1.38-1.75-.14-.25-.02-.38.1-.5.11-.1.25-.28.37-.42.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.33-.75-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.19 3.7.58.25 1.04.4 1.39.51.58.18 1.1.15 1.52.09.46-.07 1.47-.6 1.68-1.17.21-.58.21-1.07.15-1.17-.06-.1-.23-.16-.48-.29Z"/></svg>
+  </a>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Menu photo preview">
+    <button class="lightbox-close" type="button" aria-label="Close image preview">×</button>
+    <img src="" alt="">
+  </div>
+  <dialog class="welcome-dialog" id="welcome-dialog" aria-labelledby="welcome-title" aria-describedby="welcome-description">
+    <div class="welcome-dialog-content">
+      <button class="welcome-dialog-close" id="welcome-close" type="button" aria-label="Close welcome message">×</button>
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <div class="eyebrow">Pure vegetarian favourites in the heart of Delhi</div>
+      <h2 id="welcome-title">Welcome to Angithi Tadka by Madan</h2>
+      <p id="welcome-description">Explore rice combos, biryani and pasta from our 100% pure vegetarian menu.</p>
+      <div class="welcome-dialog-actions">
+        <a class="button gold" id="welcome-explore" href="#menu">Explore the menu</a>
+        <button class="button" id="welcome-dismiss" type="button">Maybe later</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const menuSections = [
+      { category: "Rice Combos", items: [
+        ["Kadi Pakora Chawal", "₹140", "veg"],
+        ["Chole Chawal", "₹150", "veg"],
+        ["Rajma Chawal", "₹150", "veg"],
+        ["Yellow Dal Tadka Chawal", "₹150", "veg"],
+        ["Dal Makhani Chawal", "₹160", "veg"],
+        ["Shahi Paneer Chawal", "₹200", "veg"],
+        ["Tawa Chaap Chawal", "₹200", "veg"]
+      ]},
+      { category: "Biryani & Rice", items: [
+        ["Veg. Matki Mix Biryani with Gravy", "₹290", "veg"],
+        ["Schezwan Fried Rice", "₹195", "veg"],
+        ["Schezwan Fried Rice (Extra Paneer 40/-)", "₹150", "veg"],
+        ["Veg. Biryani", "₹249", "veg"],
+        ["Fried Rice", "₹185", "veg"],
+        ["Jeera Rice", "₹105", "veg"],
+        ["Peas Pulao", "₹130", "veg"],
+        ["Plain Rice", "₹90", "veg"],
+        ["Pineapple Raita", "₹105", "veg"],
+        ["Boondi Raita", "₹90", "veg"],
+        ["Mix Raita", "₹90", "veg"],
+        ["Plain Curd", "₹60", "veg"],
+        ["Green Salad", "₹60", "veg"],
+        ["Roasted Papad (2 pcs.)", "₹35", "veg"]
+      ]},
+      { category: "Pasta", items: [
+        ["White Sauce Pasta", "₹190", "veg"],
+        ["Red Sauce Pasta", "₹190", "veg"],
+        ["Mix Sauces Pasta", "₹230", "veg"]
+      ]},
+      { category: "Soups", items: [
+        ["Veg. Soup", "₹70", "veg"],
+        ["Sweet Corn Soup", "₹70", "veg"],
+        ["Hot n Sour Soup", "₹70", "veg"],
+        ["Talumein Soup", "₹70", "veg"],
+        ["Manchow Soup", "₹70", "veg"],
+        ["Veg. Lemon Coriander Soup", "₹70", "veg"],
+        ["Cream of Tomato Soup", "₹70", "veg"],
+        ["Cream of Mushroom Soup", "₹70", "veg"]
+      ]},
+      { category: "Tandoori Tikka & Rolls", items: [
+        ["Mushroom Tikka (15 pcs.)", "₹215", "veg"],
+        ["Kurkura Mushroom (10 pcs.)", "₹250", "veg"],
+        ["Kurkura Chaap (10 pcs.)", "₹225", "veg"],
+        ["Chaap Chatpati (10 pcs.)", "₹190", "veg"],
+        ["Achari Chaap (10 pcs.)", "₹190", "veg"],
+        ["Malai Chaap (10 pcs.)", "₹190", "veg"],
+        ["Kali Mirch Chaap (10 pcs.)", "₹220", "veg"],
+        ["Bhatti Chaap (10 pcs.)", "₹220", "veg"],
+        ["Stuffed Chaap (Paneer) (8 pcs.)", "₹240", "veg"],
+        ["Fry Chaap (12 pcs.)", "₹240", "veg"],
+        ["Paneer Tikka (10 pcs.)", "₹220", "veg"],
+        ["Kali Mirch Paneer Tikka (10 pcs.)", "₹220", "veg"],
+        ["Malai Paneer Tikka (10 pcs.)", "₹220", "veg"],
+        ["Achari Paneer Tikka (10 pcs.)", "₹220", "veg"],
+        ["Spl. Bhatti Paneer Tikka (10 pcs.)", "₹240", "veg"],
+        ["Kurkura Paneer (10 pcs.)", "₹250", "veg"],
+        ["Veg. Seekh Kabab Mix (4 pcs.)", "₹260", "veg"],
+        ["Dalhi Ke Sholey (3 pcs.)", "₹210", "veg"],
+        ["Dahi Ke Kabab (6 pcs.)", "₹210", "veg"],
+        ["Paneer Pop Corn (20 pcs.)", "₹210", "veg"]
+      ]},
+      { category: "Platters", items: [
+        ["Tandoori Platter", "₹255", "veg"],
+        ["Malai Chaap Platter", "₹325", "veg"],
+        ["Kurkura Snacks Platter", "₹275", "veg"],
+        ["Family Snacks Platter", "₹375", "veg"],
+        ["Angithi Spl. Snacks with Main Course Platter", "₹499", "veg"],
+        ["Matki Family Combo", "₹649", "veg"]
+      ]},
+      { category: "Main Course", items: [
+        ["Dal Makhani", "₹190", "veg"],
+        ["Punjabi Chana Dal Tadka", "₹150", "veg"],
+        ["Punjabi Dal Fry Kali Wali", "₹150", "veg"],
+        ["Rajma Masala", "₹150", "veg"],
+        ["Chana Masala", "₹150", "veg"],
+        ["Jeera Aloo", "₹150", "veg"],
+        ["Aloo Gobhi", "₹195", "veg"],
+        ["Mix Veg.", "₹195", "veg"],
+        ["Shahi Paneer", "₹225", "veg"],
+        ["Kadhai Paneer", "₹225", "veg"],
+        ["Palak Paneer", "₹225", "veg"],
+        ["Matar Paneer", "₹225", "veg"],
+        ["Paneer Lababdar", "₹235", "veg"],
+        ["Paneer Tikka Masala", "₹255", "veg"],
+        ["Paneer Butter Masala", "₹235", "veg"],
+        ["Paneer Malai Methi", "₹235", "veg"],
+        ["Paneer Do Payaza", "₹235", "veg"],
+        ["Spl. Paneer", "₹310", "veg"],
+        ["Dawat-E-Chaap", "₹290", "veg"],
+        ["Matki Chaap", "₹235", "veg"],
+        ["Soya Keema Paneer", "₹195", "veg"],
+        ["Kadhai Chaap Tikka (8/16 pcs.)", "₹195", "veg"],
+        ["Butter Chaap (8/16 pcs.)", "₹235", "veg"],
+        ["Tawa Chaap (8/16 pcs.)", "₹235", "veg"],
+        ["Rara Chaap (8/16 pcs.)", "₹195", "veg"],
+        ["Chaap Rogan Josh (8/16 pcs.)", "₹235", "veg"],
+        ["Mushroom Masala", "₹195", "veg"],
+        ["Mushroom Do Payaza", "₹235", "veg"],
+        ["Malai Kofta (4 pcs.)", "₹240", "veg"],
+        ["Paneer Bhurji", "₹210", "veg"]
+      ]},
+      { category: "Thali & Combos", items: [
+        ["Mix Naan Thali", "₹235", "veg"],
+        ["Deluxe Thali", "₹325", "veg"],
+        ["Eco Thali", "₹165", "veg"],
+        ["Super Deluxe Thali", "₹270", "veg"],
+        ["Dhurandhar Thali-1", "₹599", "veg"],
+        ["Dhurandhar Thali-2", "₹1199", "veg"],
+        ["Veg. Tawa Kabab Masala with 1 Butter Naan", "₹290", "veg"],
+        ["Champaran Chaap with 2 Roomali Roti", "₹270", "veg"],
+        ["Angithi Spl. Snacks with Main Course Platter", "₹499", "veg"]
+      ]},
+      { category: "Chinese Snacks", items: [
+        ["Veg. Spring Roll (2 pcs.)", "₹180", "veg"],
+        ["Kurkura Veg. Spring Roll (2 pcs.)", "₹235", "veg"],
+        ["Veg. Manchurian (Dry) (10 pcs.)", "₹275", "veg"],
+        ["Veg. Manchurian (Gravy) (10 pcs.)", "₹310", "veg"],
+        ["Chilly Paneer (Dry) (10 pcs.)", "₹295", "veg"],
+        ["Chilly Paneer (Gravy) (10 pcs.)", "₹325", "veg"],
+        ["Chilly Mushroom (Dry) (15 pcs.)", "₹295", "veg"],
+        ["Chilly Mushroom (Gravy) (15 pcs.)", "₹325", "veg"],
+        ["Crispy Corn + Veggie", "₹210", "veg"],
+        ["Honey Chilly Potato", "₹260", "veg"],
+        ["Chilly Potato", "₹240", "veg"],
+        ["Peri-Peri Malas Fries", "₹155", "veg"],
+        ["French Fries", "₹130", "veg"],
+        ["Spl. Lemon Kali Mirch Chaap (16 pcs.)", "₹295", "veg"],
+        ["Chilly Chaap Tikka (Dry) (16 pcs.)", "₹260", "veg"],
+        ["Paneer Orlay with Tartar Sauce (8 pcs.)", "₹260", "veg"],
+        ["Spicy Schezwan Chaap Tikka (16 pcs.)", "₹260", "veg"]
+      ]},
+      { category: "Chowmein", items: [
+        ["Veg. Chowmein", "₹195", "veg"],
+        ["Chilly Garlic Noodle", "₹205", "veg"],
+        ["Singapore Noodle", "₹205", "veg"],
+        ["Hakka Noodle", "₹205", "veg"],
+        ["Chilly Chaap Noodle Mix", "₹240", "veg"],
+        ["Veg. Fried Rice with Manchurian (6 pcs.)", "₹240", "veg"],
+        ["Veg. Chowmein with Chilly Paneer Gravy (6 pcs.)", "₹335", "veg"],
+        ["Veg. Fried Rice with Manchurian (5 pcs.)", "₹310", "veg"]
+      ]},
+      { category: "Momos", items: [
+        ["Veg. Momos Steam (6 pcs.)", "₹180", "veg"],
+        ["Veg. Momos Fried (6 pcs.)", "₹200", "veg"],
+        ["Veg. Momos Tandoori / Afghani", "₹225", "veg"],
+        ["Veg. Momos Kurkura", "₹225", "veg"],
+        ["Veg. Momos Chilly Gravy", "₹220", "veg"],
+        ["Veg. Momos Soupy", "₹275", "veg"],
+        ["Veg. Momos Pan Cheese", "₹275", "veg"],
+        ["Veg. Momos Chilly Chaap", "₹265", "veg"],
+        ["Kurkura Momos", "₹225", "veg"],
+        ["Chilly Gravy Momos", "₹220", "veg"],
+        ["Soupy Momos", "₹275", "veg"],
+        ["Paneer Momos (Veg.)", "₹200", "veg"]
+      ]},
+      { category: "Breads", items: [
+        ["Tawa Roti", "₹20", "veg"],
+        ["Tawa Butter Roti", "₹25", "veg"],
+        ["Roomali Roti", "₹20", "veg"],
+        ["Tandoori Plain Roti", "₹20", "veg"],
+        ["Tandoori Butter Roti", "₹25", "veg"],
+        ["Missi Roti", "₹65", "veg"],
+        ["Plain Naan", "₹40", "veg"],
+        ["Plain Parantha", "₹40", "veg"],
+        ["Butter Naan", "₹50", "veg"],
+        ["Butter Parantha", "₹50", "veg"],
+        ["Garlic Naan", "₹65", "veg"],
+        ["Garlic Parantha", "₹65", "veg"],
+        ["Pudina Naan", "₹65", "veg"],
+        ["Pudina Parantha", "₹65", "veg"],
+        ["Mirchi Parantha (Red/Green)", "₹65", "veg"],
+        ["Stuffed Parantha (Onion & Aloo Mix)", "₹85", "veg"],
+        ["Stuffed Naan (Onion & Aloo Mix)", "₹85", "veg"],
+        ["Stuffed Parantha (Onion & Paneer Mix)", "₹90", "veg"],
+        ["Stuffed Naan/Parantha (Paneer)", "₹100", "veg"],
+        ["Lachha Parantha", "₹65", "veg"],
+        ["Angithi Spl. Kulcha", "₹140", "veg"],
+        ["Shawarma Chaap", "₹60", "veg"],
+        ["Paneer Tikka + Chaap + Paneer", "₹125", "veg"],
+        ["Extra Ghee", "₹10", "veg"]
+      ]},
+      { category: "Starters & Snacks", items: [
+        ["Shawarma Paneer Mix", "₹60", "veg"],
+        ["Sukawarma Chaap + Paneer Mix", "₹90", "veg"],
+        ["Shawarma Chaap", "₹60", "veg"],
+        ["Samosa", "₹20", "veg"],
+        ["Bread Pakora", "₹30", "veg"],
+        ["Paneer Pakora", "₹70", "veg"],
+        ["Aloo Pakora", "₹50", "veg"]
+      ]},
+      { category: "Mocktails & Shakes", items: [
+        ["Fresh Lime Soda", "₹105", "veg"],
+        ["Virgin Mojito", "₹105", "veg"],
+        ["Green Apple", "₹105", "veg"],
+        ["Blue Ocean", "₹105", "veg"],
+        ["Kiwi Crush", "₹105", "veg"],
+        ["Browni Shake", "₹135", "veg"],
+        ["Cold Coffee", "₹135", "veg"],
+        ["Chocolate Shake", "₹135", "veg"],
+        ["Vanilla Shake", "₹135", "veg"],
+        ["Sweet/Salt Lassi", "₹95", "veg"]
+      ]},
+      { category: "Ice Cream & Desserts", items: [
+        ["Chocolate Ice Cream", "₹60", "veg"],
+        ["Vanilla Ice Cream", "₹60", "veg"],
+        ["Brownie Ice Cream", "₹80", "veg"],
+        ["Gulab Jamun (1 pc.)", "₹20", "veg"],
+        ["Gulab Jamun (Box)", "₹210", "veg"],
+        ["Dal Halal (100 ML Box)", "₹20", "veg"],
+        ["Kheer (100 ML Box)", "₹31", "veg"],
+        ["Suji Ka Halwa (100 ML Box)", "₹28", "veg"]
+      ]}
+    ];
+
+    const featuredDishes = [
+      { name: "Shahi Paneer", description: "A comforting vegetarian curry from the menu.", image: "Assets/hero-food.png", alt: "Vegetarian paneer curry photograph" },
+      { name: "Paneer Tikka (10 pcs.)", description: "A tandoori favourite, listed in the supplied menu.", image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=640&q=75", alt: "Illustrative Indian vegetarian food photograph" },
+      { name: "Dhurandhar Thali-1", description: "A generous vegetarian thali from the menu.", image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=640&q=75", alt: "Illustrative vegetarian meal photograph" },
+      { name: "Veg. Momos Steam (6 pcs.)", description: "A vegetarian momos favourite from the menu.", image: "https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=640&q=75", alt: "Illustrative dumplings photograph" }
+    ];
+
+    const featuredHost = document.getElementById("featured-menu");
+    featuredHost.innerHTML = featuredDishes.map((dish) => {
+      const menuItem = menuSections.flatMap((section) => section.items).find(([name]) => name === dish.name);
+      if (!menuItem) throw new Error(`Featured menu item "${dish.name}" is missing from menuSections.`);
+      const [, price] = menuItem;
+      return `<article class="featured-card"><div class="featured-card-image"><img src="${dish.image}" alt="${dish.alt}" loading="lazy" decoding="async" sizes="(max-width: 620px) 50vw, (max-width: 1100px) 50vw, 25vw"></div><div class="featured-card-body"><span class="featured-card-kicker">Vegetarian favourite</span><h3>${dish.name}</h3><p>${dish.description}</p><div class="featured-card-footer"><span class="featured-card-price">${price}</span><a class="featured-card-link" href="#menu-search" data-menu-search="${dish.name}">Find in menu</a></div></div></article>`;
+    }).join("");
+
+    const menuGrid = document.getElementById("menu-grid");
+    const filterHost = document.getElementById("filters");
+    const searchInput = document.getElementById("menu-search");
+    const noResults = document.getElementById("no-results");
+    let activeCategory = "All";
+    const cartItems = new Map();
+    let currentCartOrderText = "";
+    let cartOrderReference = "";
+
+    function getCartOptions(priceText) {
+      const fixedPrice = priceText.match(/^₹\s*(\d+)$/);
+      if (fixedPrice) return [{ label: "", amount: Number(fixedPrice[1]) }];
+
+      return [...priceText.matchAll(/(Quarter|Half|Full)\s*₹\s*(\d+)/gi)].map((match) => ({
+        label: match[1],
+        amount: Number(match[2])
+      }));
+    }
+
+    function formatCurrency(amount) {
+      return new Intl.NumberFormat("en-IN", {
+        style: "currency",
+        currency: "INR",
+        minimumFractionDigits: 2
+      }).format(amount);
+    }
+
+    function calculateCartTotals() {
+      const subtotal = [...cartItems.values()].reduce((sum, item) => {
+        const price = menuSections[item.sectionIndex].items[item.itemIndex][1];
+        return sum + getCartOptions(price)[item.optionIndex].amount;
+      }, 0);
+      const gst = Math.round(subtotal * 0.18 * 100) / 100;
+      const restaurantFee = Math.round(subtotal * 0.02 * 100) / 100;
+      return { subtotal, gst, restaurantFee, total: subtotal + gst + restaurantFee };
+    }
+
+    function formatCartOrderText(selectedItems, totals, orderReference) {
+      const itemLines = selectedItems.map((item) => {
+        const [name, price] = menuSections[item.sectionIndex].items[item.itemIndex];
+        const option = getCartOptions(price)[item.optionIndex];
+        const size = option.label ? ` (${option.label})` : "";
+        return `1 x ${name}${size} - INR ${option.amount.toFixed(2)}`;
+      });
+      return [
+        "Angithi Tadka by Madan - Order",
+        `Order reference: ${orderReference}`,
+        "",
+        ...itemLines,
+        "",
+        `Subtotal: INR ${totals.subtotal.toFixed(2)}`,
+        `GST (18%): INR ${totals.gst.toFixed(2)}`,
+        `Restaurant fee (2%): INR ${totals.restaurantFee.toFixed(2)}`,
+        `Total: INR ${totals.total.toFixed(2)}`
+      ].join("\n");
+    }
+
+    function updateCartShare(selectedItems, totals) {
+      const sharePanel = document.getElementById("cart-share");
+      const qrCodeHost = document.getElementById("cart-qr-code");
+      const status = document.getElementById("cart-share-status");
+      sharePanel.hidden = selectedItems.length === 0;
+      qrCodeHost.replaceChildren();
+      status.textContent = "";
+      status.dataset.state = "";
+      currentCartOrderText = "";
+      if (selectedItems.length === 0) {
+        cartOrderReference = "";
+        return;
+      }
+
+      if (!cartOrderReference) {
+        const timePart = Date.now().toString(36).toUpperCase();
+        const randomPart = Math.random().toString(36).slice(2, 8).toUpperCase();
+        cartOrderReference = `AT-${timePart}-${randomPart}`;
+      }
+      currentCartOrderText = formatCartOrderText(selectedItems, totals, cartOrderReference);
+      if (typeof QRCode === "undefined") {
+        console.error("The QR code library did not load.");
+        status.dataset.state = "error";
+        status.textContent = "QR generation is unavailable. Check your connection and refresh; the TXT download is still available.";
+        return;
+      }
+
+      try {
+        new QRCode(qrCodeHost, {
+          text: currentCartOrderText,
+          width: 220,
+          height: 220,
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        status.textContent = "Scan with a phone camera to view the order text.";
+      } catch (error) {
+        console.error("Could not generate the cart QR code.", error);
+        status.dataset.state = "error";
+        status.textContent = "This order is too long for one QR code. Remove some items to shorten it; the TXT download is still available.";
+      }
+    }
+
+    function renderMenu() {
+      menuGrid.innerHTML = menuSections.map((section) => {
+        const items = section.items.map(([name, price, type], itemIndex) => {
+          const sectionIndex = menuSections.indexOf(section);
+          const key = `${sectionIndex}:${itemIndex}`;
+          const options = getCartOptions(price);
+          const isPriced = options.length > 0;
+          const variantOptions = options.length > 1
+            ? `<select class="cart-variant" data-cart-variant="${key}" aria-label="Choose a size for ${name}" hidden>${options.map((option, optionIndex) => `<option value="${optionIndex}">${option.label} — ₹${option.amount}</option>`).join("")}</select>`
+            : "";
+          const cartControl = `<label class="cart-choice"><input type="checkbox" data-cart-key="${key}" aria-label="Add ${name} to cart"${isPriced ? "" : " disabled title=\"Price is unclear; call the restaurant to confirm\""}><span>${isPriced ? "Add" : "Call"}</span></label>`;
+          return `<li data-search="${`${name} ${price} ${type} ${section.category}`.toLowerCase().replace(/&/g, "&amp;").replace(/"/g, "&quot;")}"><span class="dish-name ${type}">${name}</span><span class="dish-controls">${cartControl}${variantOptions}<span class="dish-price">${price}</span></span></li>`;
+        }).join("");
+        return `<article class="menu-card" data-category="${section.category}"><div class="menu-card-head"><h3>${section.category}</h3><span class="count">${section.items.length} items</span></div><ul class="menu-list">${items}</ul>${section.note ? `<div class="menu-note">${section.note}</div>` : ""}</article>`;
+      }).join("");
+
+      const categories = ["All", ...menuSections.map((section) => section.category)];
+      filterHost.innerHTML = categories.map((category) =>
+        `<button class="filter${category === activeCategory ? " active" : ""}" type="button" data-filter="${category}" aria-pressed="${category === activeCategory}">${category}</button>`
+      ).join("");
+      menuGrid.addEventListener("change", (event) => {
+        const checkbox = event.target.closest("[data-cart-key]");
+        if (checkbox) {
+          const key = checkbox.dataset.cartKey;
+          const variant = menuGrid.querySelector(`[data-cart-variant="${key}"]`);
+          if (checkbox.checked) {
+            const [sectionIndex, itemIndex] = key.split(":").map(Number);
+            cartItems.set(key, { sectionIndex, itemIndex, optionIndex: variant ? Number(variant.value) : 0 });
+            if (variant) variant.hidden = false;
+          } else {
+            cartItems.delete(key);
+            if (variant) variant.hidden = true;
+          }
+          updateCart();
+          return;
+        }
+
+        const variant = event.target.closest("[data-cart-variant]");
+        if (variant && cartItems.has(variant.dataset.cartVariant)) {
+          const item = cartItems.get(variant.dataset.cartVariant);
+          item.optionIndex = Number(variant.value);
+          updateCart();
+        }
+      });
+      filterHost.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-filter]");
+        if (!button) return;
+        activeCategory = button.dataset.filter;
+        filterHost.querySelectorAll(".filter").forEach((filter) => {
+          const isActive = filter.dataset.filter === activeCategory;
+          filter.classList.toggle("active", isActive);
+          filter.setAttribute("aria-pressed", String(isActive));
+        });
+        updateMenu();
+      });
+    }
+
+    function updateMenu() {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCards = 0;
+      menuGrid.querySelectorAll(".menu-card").forEach((card) => {
+        const categoryMatches = activeCategory === "All" || card.dataset.category === activeCategory;
+        let visibleItems = 0;
+        card.querySelectorAll(".menu-list li").forEach((item) => {
+          const matches = categoryMatches && item.dataset.search.includes(query);
+          item.hidden = !matches;
+          if (matches) visibleItems += 1;
+        });
+        card.hidden = !categoryMatches || visibleItems === 0;
+        if (!card.hidden) visibleCards += 1;
+        const count = card.querySelector(".count");
+        count.textContent = `${visibleItems} ${visibleItems === 1 ? "item" : "items"}`;
+      });
+      noResults.classList.toggle("show", visibleCards === 0);
+    }
+
+    function updateCart() {
+      const cartList = document.getElementById("cart-list");
+      const cartTotals = document.getElementById("cart-totals");
+      const cartEmpty = document.getElementById("cart-empty");
+      const subtotalElement = document.getElementById("cart-subtotal");
+      const gstElement = document.getElementById("cart-gst");
+      const feeElement = document.getElementById("cart-fee");
+      const totalElement = document.getElementById("cart-total");
+      const selectedItems = [...cartItems.values()];
+      const { subtotal, gst, restaurantFee, total } = calculateCartTotals();
+
+      document.getElementById("cart-count").textContent = `(${selectedItems.length} ${selectedItems.length === 1 ? "item" : "items"})`;
+      document.getElementById("clear-cart").disabled = selectedItems.length === 0;
+      cartEmpty.hidden = selectedItems.length > 0;
+      cartList.hidden = selectedItems.length === 0;
+      cartTotals.hidden = selectedItems.length === 0;
+      cartList.innerHTML = selectedItems.map((item) => {
+        const [name, price] = menuSections[item.sectionIndex].items[item.itemIndex];
+        const option = getCartOptions(price)[item.optionIndex];
+        const label = option.label ? `${name} (${option.label})` : name;
+        return `<li><span>${label}</span><strong>${formatCurrency(option.amount)}</strong></li>`;
+      }).join("");
+      subtotalElement.textContent = formatCurrency(subtotal);
+      gstElement.textContent = formatCurrency(gst);
+      feeElement.textContent = formatCurrency(restaurantFee);
+      totalElement.textContent = formatCurrency(total);
+      updateCartShare(selectedItems, { subtotal, gst, restaurantFee, total });
+
+      document.querySelectorAll("#order-items select").forEach((select) => {
+        select.required = selectedItems.length === 0;
+      });
+    }
+
+    document.getElementById("download-cart-txt").addEventListener("click", () => {
+      if (!currentCartOrderText) return;
+      const file = new Blob([currentCartOrderText], { type: "text/plain;charset=utf-8" });
+      const downloadUrl = URL.createObjectURL(file);
+      const downloadLink = document.createElement("a");
+      downloadLink.href = downloadUrl;
+      downloadLink.download = "patiaala-house-order.txt";
+      document.body.append(downloadLink);
+      downloadLink.click();
+      downloadLink.remove();
+      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+    });
+
+    document.getElementById("clear-cart").addEventListener("click", () => {
+      cartItems.clear();
+      menuGrid.querySelectorAll("[data-cart-key]").forEach((checkbox) => {
+        checkbox.checked = false;
+      });
+      menuGrid.querySelectorAll("[data-cart-variant]").forEach((variant) => {
+        variant.selectedIndex = 0;
+        variant.hidden = true;
+      });
+      document.getElementById("order-status").hidden = true;
+      const whatsappLink = document.getElementById("whatsapp-order-link");
+      whatsappLink.hidden = true;
+      whatsappLink.href = "#";
+      updateCart();
+    });
+
+    renderMenu();
+    searchInput.addEventListener("input", updateMenu);
+    featuredHost.addEventListener("click", (event) => {
+      const link = event.target.closest("[data-menu-search]");
+      if (!link) return;
+      searchInput.value = link.dataset.menuSearch;
+      activeCategory = "All";
+      filterHost.querySelectorAll(".filter").forEach((filter) => {
+        const isActive = filter.dataset.filter === activeCategory;
+        filter.classList.toggle("active", isActive);
+        filter.setAttribute("aria-pressed", String(isActive));
+      });
+      updateMenu();
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("reveal-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+      document.querySelectorAll(".why-card, .featured-card, .review-card, .gallery figure, .order-form, .order-aside, .contact-card").forEach((element) => {
+        element.classList.add("reveal");
+        revealObserver.observe(element);
+      });
+    }
+
+    const welcomeDialog = document.getElementById("welcome-dialog");
+    welcomeDialog.showModal();
+    welcomeDialog.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        welcomeDialog.close();
+      }
+    });
+    document.getElementById("welcome-close").addEventListener("click", () => welcomeDialog.close());
+    document.getElementById("welcome-dismiss").addEventListener("click", () => welcomeDialog.close());
+    document.getElementById("welcome-explore").addEventListener("click", () => welcomeDialog.close());
+
+    const orderItems = document.getElementById("order-items");
+    const addOrderItemButton = document.getElementById("add-order-item");
+    let orderRowId = 0;
+
+    function addOrderRow() {
+      if (orderItems.children.length >= 10) return;
+      orderRowId += 1;
+      const row = document.createElement("div");
+      row.className = "order-row";
+
+      const dishField = document.createElement("div");
+      dishField.className = "order-field";
+      const dishLabel = document.createElement("label");
+      dishLabel.htmlFor = `order-dish-${orderRowId}`;
+      dishLabel.textContent = "Dish";
+      const dishSelect = document.createElement("select");
+      dishSelect.id = dishLabel.htmlFor;
+      dishSelect.required = true;
+      dishSelect.setAttribute("aria-label", `Dish ${orderRowId}`);
+      const placeholder = document.createElement("option");
+      placeholder.value = "";
+      placeholder.textContent = "Choose a dish…";
+      dishSelect.append(placeholder);
+
+      menuSections.forEach((section, sectionIndex) => {
+        const group = document.createElement("optgroup");
+        group.label = section.category;
+        section.items.forEach(([name, price], itemIndex) => {
+          const option = document.createElement("option");
+          option.value = `${sectionIndex}:${itemIndex}`;
+          option.textContent = `${name} — ${price}`;
+          group.append(option);
+        });
+        dishSelect.append(group);
+      });
+      dishField.append(dishLabel, dishSelect);
+
+      const quantityField = document.createElement("div");
+      quantityField.className = "order-field";
+      const quantityLabel = document.createElement("label");
+      quantityLabel.htmlFor = `order-quantity-${orderRowId}`;
+      quantityLabel.textContent = "Qty";
+      const quantityInput = document.createElement("input");
+      quantityInput.id = quantityLabel.htmlFor;
+      quantityInput.type = "number";
+      quantityInput.min = "1";
+      quantityInput.max = "20";
+      quantityInput.value = "1";
+      quantityInput.required = true;
+      quantityInput.setAttribute("aria-label", `Quantity for dish ${orderRowId}`);
+      quantityField.append(quantityLabel, quantityInput);
+
+      const removeButton = document.createElement("button");
+      removeButton.className = "remove-order-item";
+      removeButton.type = "button";
+      removeButton.textContent = "×";
+      removeButton.setAttribute("aria-label", "Remove dish");
+      removeButton.addEventListener("click", () => {
+        if (orderItems.children.length > 1) row.remove();
+        else dishSelect.value = "";
+        addOrderItemButton.disabled = orderItems.children.length >= 10;
+      });
+
+      row.append(dishField, quantityField, removeButton);
+      orderItems.append(row);
+      addOrderItemButton.disabled = orderItems.children.length >= 10;
+    }
+
+    addOrderItemButton.addEventListener("click", addOrderRow);
+    addOrderRow();
+    updateCart();
+
+    document.getElementById("delivery-order").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+
+      const formData = new FormData(form);
+      const hasCartItems = cartItems.size > 0;
+      const requestedItems = hasCartItems
+        ? [...cartItems.values()].map((item) => {
+          const [dishName, price] = menuSections[item.sectionIndex].items[item.itemIndex];
+          const option = getCartOptions(price)[item.optionIndex];
+          const size = option.label ? `, ${option.label}` : "";
+          return `1 x ${dishName}${size} (${formatCurrency(option.amount)})`;
+        })
+        : [...orderItems.querySelectorAll(".order-row")].map((row) => {
+          const [sectionIndex, itemIndex] = row.querySelector("select").value.split(":").map(Number);
+          const [dishName, price] = menuSections[sectionIndex].items[itemIndex];
+          const quantity = row.querySelector('input[type="number"]').value;
+          return `${quantity} x ${dishName} (${price})`;
+        });
+      const addressParts = [formData.get("address"), formData.get("landmark")].filter(Boolean);
+      const cartTotals = hasCartItems ? calculateCartTotals() : null;
+      const message = [
+        "Hello Angithi Tadka by Madan, I would like to place a delivery order.",
+        "",
+        `Name: ${formData.get("name")}`,
+        `Mobile: ${formData.get("mobile")}`,
+        `Delivery address: ${addressParts.join(", ")}`,
+        "",
+        "Order:",
+        ...requestedItems.map((item) => `- ${item}`),
+        ...(cartTotals ? [
+          "",
+          `Subtotal: ${formatCurrency(cartTotals.subtotal)}`,
+          `GST (18%): ${formatCurrency(cartTotals.gst)}`,
+          `Restaurant fee (2%): ${formatCurrency(cartTotals.restaurantFee)}`,
+          `Total: ${formatCurrency(cartTotals.total)}`
+        ] : []),
+        "",
+        `Notes: ${formData.get("instructions") || "None"}`,
+        "",
+        "Please confirm availability, delivery and final price."
+      ].join("\n");
+
+      const whatsappLink = document.getElementById("whatsapp-order-link");
+      whatsappLink.href = `https://wa.me/919312322889?text=${encodeURIComponent(message)}`;
+      whatsappLink.hidden = false;
+      document.getElementById("order-status").hidden = false;
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = lightbox.querySelector("img");
+    document.querySelectorAll(".gallery button").forEach((button) => {
+      button.addEventListener("click", () => {
+        const image = button.querySelector("img");
+        lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+        lightbox.querySelector("button").focus();
+      });
+    });
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      document.body.style.overflow = "";
+      lightboxImage.src = "";
+    }
+    lightbox.querySelector(".lightbox-close").addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+    });
+  </script>
+</body>
+</html>
